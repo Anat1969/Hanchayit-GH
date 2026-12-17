@@ -224,7 +224,7 @@ export function RuleText({ tree, route, activeId, onNavigate, find, findIndex, s
             {r.table && <RuleTable t={r.table} />}
             {r.rationale && (
               <aside className={s.rationale}>
-                <strong>רציונל · פרשנות לבחינה</strong>
+                <strong>רציונל · פרשנות</strong>
                 <span>{r.rationale}</span>
               </aside>
             )}

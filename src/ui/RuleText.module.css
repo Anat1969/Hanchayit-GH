@@ -1,13 +1,16 @@
 .text {
-  max-inline-size: calc(var(--measure) + 10ch);
-  padding-inline-start: 10ch;
+  /* עמודת השוליים של מספרי הסעיפים. בפיקסלים ולא ב־ch: יחידת ch נמדדת לפי גודל הגופן
+     של כל אלמנט, ולכן כותרת גדולה עם שוליים שליליים ב־ch גלשה אל תוכן העניינים. */
+  --gutter: 88px;
+  max-inline-size: calc(var(--measure) + var(--gutter));
+  padding-inline-start: var(--gutter);
   padding-block-end: 50vh;
 }
 
 /* היררכיה: פרק (א'/ב') > פרק משנה ממוספר > נושא > סעיף */
 .chapter {
   margin-block: calc(var(--gap-section) * 1.5) var(--gap-section);
-  margin-inline-start: -10ch;
+  margin-inline-start: calc(-1 * var(--gutter));
   padding: 18px 20px;
   border-radius: 12px;
   background: var(--board-strong);
@@ -28,7 +31,7 @@
   align-items: center;
   gap: 10px;
   margin-block: calc(var(--gap-section) * 1.5) var(--gap-rule);
-  margin-inline-start: -10ch;
+  margin-inline-start: calc(-1 * var(--gutter));
   padding-block-end: 8px;
   border-block-end: 2px solid var(--board-strong);
   color: var(--board-strong);
@@ -160,9 +163,9 @@
 /* מספר הסעיף בעמודה צרה מימין לנוסח */
 .margin {
   position: absolute;
-  inset-inline-start: -10ch;
+  inset-inline-start: calc(-1 * var(--gutter));
   inset-block-start: 10px;
-  inline-size: 9ch;
+  inline-size: calc(var(--gutter) - 12px);
   font-family: var(--font-ui);
   font-size: 13px;
   font-weight: var(--w-regular);
@@ -279,6 +282,7 @@
 
 :global(:root[data-mobile]) .text {
     padding-inline-start: 0;
+    margin-inline: auto;
     padding-block-end: 40vh;
 }
 

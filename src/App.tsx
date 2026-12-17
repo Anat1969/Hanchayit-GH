@@ -6,7 +6,7 @@ import { useFind } from './search/useFind.ts';
 import { useRoute } from './router.ts';
 import { LinkContext, type LinkTarget } from './ui/links.ts';
 import { Index } from './ui/Index.tsx';
-import { RuleText } from './ui/RuleText.tsx';
+import { RuleText, TextLegend } from './ui/RuleText.tsx';
 import { SearchField } from './ui/SearchField.tsx';
 import { Sheet } from './ui/Sheet.tsx';
 import { TypeSwitch } from './ui/TypeSwitch.tsx';
@@ -302,6 +302,7 @@ export function App() {
                   );
                 })}
               </nav>
+              <TextLegend className={s.legend} />
             </div>
             <div className={s.progress} style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
           </header>

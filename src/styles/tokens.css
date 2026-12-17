@@ -6,6 +6,10 @@
   --blue-line: #1f4e79;
   --limit: #c8102e;
   --marker: #ffe14d;
+  /* בורדו: האצבע המנווטת בנוסח. חשיבות, מידה ורציונל. לא משתנה עם הלוח */
+  --guide: #7b1e2e;
+  --guide-wash: #f6e6e8;
+  --guide-line: #c9929a;
 
   --land-residential: #f3e3a0;
   --land-open-space: #cfe2b4;

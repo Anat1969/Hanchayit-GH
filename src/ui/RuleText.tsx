@@ -68,10 +68,22 @@ function RuleTable({ t }: { t: NonNullable<Rule['table']> }) {
   );
 }
 
+/** מקרא הסימון בנוסח: הבורדו מוביל את העין אל החשיבות, המידה והרציונל */
+export function TextLegend({ className }: { className?: string }) {
+  return (
+    <div className={`${s.legend} ${className ?? ''}`} role="group" aria-label="מקרא הסימון בנוסח">
+      <strong className={s.must}>חשיבות</strong>
+      <span className={s.sample}>מידה</span>
+      <span className={s.why}>רציונל</span>
+    </div>
+  );
+}
+
 /** קטע אחד: סימון חיפוש והדגשה */
 function Piece({ t, current }: { t: Token; current: number }) {
   let node: ReactNode = t.paramKey ? t.text.replace(/ /g, ' ') : t.text;
-  if (t.strong) node = <strong className={s.strong}>{node}</strong>;
+  if (t.strong) node = <strong className={t.must ? s.must : s.strong}>{node}</strong>;
+  if (t.why) node = <span className={s.why}>{node}</span>;
   if (t.find !== undefined) {
     node = (
       <mark className="find" id={`find-${t.find}`} data-current={t.find === current || undefined}>
@@ -133,6 +145,7 @@ export function RuleText({ tree, route, activeId, onNavigate, find, findIndex, s
 
   return (
     <div className={s.text}>
+      <TextLegend className={s.legendInText} />
       {flatten(tree).map((item) => {
         if (item.type === 'section') {
           lastScene = undefined;

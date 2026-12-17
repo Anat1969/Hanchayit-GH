@@ -21,3 +21,10 @@ createRoot(document.getElementById('root')!).render(
     {isCreationsPage() ? <Creations /> : <App />}
   </StrictMode>,
 );
+
+// התקנה מ-Chrome: שירות עבודה רק בגרסה המפורסמת
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {});
+  });
+}

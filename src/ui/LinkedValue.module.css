@@ -1,7 +1,8 @@
 .value {
   font-weight: var(--w-strong);
-  color: var(--board-ink);
-  border-block-end: 1px dotted var(--board-strong);
+  /* מידה: בורדו, כמו שאר הסימון המנווט בנוסח */
+  color: var(--guide);
+  border-block-end: 1px dotted var(--guide);
   border-radius: 1px;
   padding-inline: 1px;
   cursor: default;

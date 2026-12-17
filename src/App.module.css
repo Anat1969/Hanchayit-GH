@@ -76,6 +76,14 @@
   white-space: nowrap;
 }
 
+.legend {
+  margin-inline-start: auto;
+}
+
+:global(:root[data-mobile]) .legend {
+  display: none;
+}
+
 .crumb {
   display: inline-flex;
   align-items: center;

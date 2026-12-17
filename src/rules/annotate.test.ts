@@ -35,3 +35,24 @@ describe('annotate', () => {
     expect(lines.flat().filter((t) => t.find !== undefined).map((t) => t.find)).toEqual([7, 8]);
   });
 });
+
+describe('הסימון המנווט', () => {
+  const why = (id: string) => annotate(linkText(rule(id)), [], 0).flat().filter((t) => t.why).map((t) => t.text).join('');
+
+  it('רציונל שכתוב בנוסח מסומן', () => {
+    expect(why('B2.2.2-2')).toContain('לאפשר אוורור טבעי');
+    expect(why('A8.4')).toContain('על מנת לאפשר את חיבור הממ"ד');
+  });
+
+  it('שם של חיקוק וביטוי שלילה אינם רציונל', () => {
+    expect(why('A4.7.2')).toBe('');
+    expect(why('A1.4')).toBe('');
+  });
+
+  it('מילת חובה מסומנת כחשיבות, וכותרת פנימית לא', () => {
+    const tokens = annotate(linkText(rule('A3.1.2')), [], 0).flat();
+    expect(tokens[0].strong).toBe(true);
+    expect(tokens[0].must).toBeUndefined();
+    expect(tokens.some((t) => t.must && t.text.startsWith('לא יבלוט'))).toBe(true);
+  });
+});

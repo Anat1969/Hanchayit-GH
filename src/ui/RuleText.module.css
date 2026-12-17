@@ -160,6 +160,47 @@
   color: var(--board-ink);
 }
 
+/* הבורדו מוביל את העין בפסקה: חשיבות בהדגשה, מידה בקו נקוד, רציונל במרקר (DESIGN.md, "האצבע המנווטת") */
+.must {
+  font-weight: var(--w-strong);
+  color: var(--guide);
+}
+
+.why {
+  padding-inline: 2px;
+  border-radius: 2px;
+  background: var(--guide-wash);
+  box-shadow: inset 0 -1px 0 var(--guide-line);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.sample {
+  font-weight: var(--w-strong);
+  color: var(--guide);
+  border-block-end: 1px dotted var(--guide);
+}
+
+/* במחשב המקרא יושב בכותרת הקבועה; בנייד, בראש הנוסח */
+.legendInText {
+  display: none;
+}
+
+:global(:root[data-mobile]) .legendInText {
+  display: flex;
+  margin-block: 6px 2px;
+}
+
 /* מספר הסעיף בעמודה צרה מימין לנוסח */
 .margin {
   position: absolute;

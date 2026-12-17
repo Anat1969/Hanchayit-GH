@@ -64,6 +64,12 @@
   min-inline-size: 0;
 }
 
+/* שורת הסינון לא נשברת ולא מתכווצת; נתיב המיקום הוא שמתקצר */
+.bottomRow > :global(.seg) {
+  flex: none;
+  flex-wrap: nowrap;
+}
+
 /* מיקום במסמך: פרק > פרק משנה > נושא */
 .trail {
   display: flex;

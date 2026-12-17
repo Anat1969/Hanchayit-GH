@@ -127,3 +127,12 @@ describe('סדר המסמך', () => {
     expect(order).toEqual(chapter.rules.map((r) => r.id));
   });
 });
+
+describe('רציונל', () => {
+  it('רציונל כתוב הוא שדה נפרד, ולא נכנס לנוסח', async () => {
+    const { chapter } = await import('../data.ts');
+    const withWhy = chapter.rules.filter((r) => r.rationale);
+    expect(withWhy.length).toBeGreaterThan(0);
+    for (const r of withWhy) expect(r.text).not.toContain(r.rationale!);
+  });
+});

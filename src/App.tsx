@@ -262,12 +262,13 @@ export function App() {
         <div className={s.app}>
           <header className={s.header} data-print="hide">
             <div className={s.topRow}>
-              <div className={s.brand}>
+              <a className={s.brand} href={import.meta.env.BASE_URL}>
+                <img className={s.brandIcon} src={`${import.meta.env.BASE_URL}icon.svg`} alt="" width={36} height={36} />
                 <div>
                   <div className={s.brandTitle}>הנחיות מרחביות אשדוד</div>
                   <div className={s.brandSub}>מהדורה {edition}</div>
                 </div>
-              </div>
+              </a>
               <button type="button" className={`icon-btn ${s.indexButton}`} aria-label="סעיפים" aria-expanded={indexOpen} onClick={() => setIndexOpen((o) => !o)}>
                 <Icon name="legend" />
               </button>

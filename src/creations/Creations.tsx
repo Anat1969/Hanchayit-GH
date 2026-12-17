@@ -42,6 +42,7 @@ export function Creations() {
       <header className={s.header}>
         <div className={s.topRow}>
           <a className={`${s.brand} creations-home`} href={BASE}>
+            <img className={s.brandIcon} src={`${BASE}icon.svg`} alt="" width={36} height={36} />
             <div>
               <div className={s.brandTitle}>הנחיות מרחביות אשדוד</div>
               <div className={s.brandSub}>מהדורה {edition}</div>

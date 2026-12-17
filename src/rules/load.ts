@@ -39,6 +39,8 @@ const Rule = z.strictObject({
     .optional(),
   /** הערות בדיקה: עמימות, סתירה, שיבוש במקור או ספק בחילוץ. כמה הערות מופרדות בשורה חדשה */
   review: z.string().optional(),
+  /** רציונל שנכתב על ידי צוות אדריכלית העיר: פרשנות, לא חלק מהנוסח המחייב */
+  rationale: z.string().min(1).optional(),
   /** ספק בתוקף הסעיף עצמו (מספר מחוק, הוראת שעה שאולי פגה) */
   review_validity: z.literal(true).optional(),
 });

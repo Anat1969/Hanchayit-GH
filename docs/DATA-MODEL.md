@@ -34,7 +34,7 @@ interface Rule {
   materials?: { allowed?: string[]; allowed_industrial?: string[]; required?: string[]; forbidden?: string[] };
   table?: { columns: string[]; rows: Record<string, string>[] };
   review?: string;         // הערת בדיקה (כמה הערות מופרדות בשורה חדשה). מוצגת בעיפרון מתחת לנוסח, "לבחינה"
-  rationale?: string;      // רציונל: למה הסעיף קיים. פרשנות של צוות אדריכלית העיר, לא חלק מהנוסח. מוצג מתחת לנוסח בבורדו, "פרשנות לבחינה"
+  rationale?: string;      // רציונל: למה הסעיף קיים. פרשנות של צוות אדריכלית העיר, לא חלק מהנוסח. מוצג מתחת לנוסח בבורדו, "רציונל · פרשנות". נכנס לנתונים רק אחרי אישור ענת
   review_validity?: true;  // תוקף הסעיף עצמו בספק (מספר מחוק, הוראת שעה שאולי פגה). מסומן גם בתוכן העניינים
 }
 

@@ -42,6 +42,8 @@
 .panel {
   position: absolute;
   inset-inline: 0;
+  /* גם כששדה החיפוש צר, התוצאות נקראות */
+  min-inline-size: min(360px, calc(100vw - 48px));
   border-radius: 8px;
   inset-block-start: calc(100% - 1px);
   z-index: 20;
@@ -109,6 +111,7 @@
 :global(:root[data-mobile]) .panel {
   position: fixed;
   inset-inline: 8px;
+  min-inline-size: 0;
   inset-block-start: 54px;
   max-block-size: 62dvh;
   z-index: 40;

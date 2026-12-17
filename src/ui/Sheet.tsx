@@ -34,8 +34,10 @@ interface Shown {
 /** טבלת המידות לקוראי מסך: פרמטר, ערך, סעיף (DESIGN.md, "נגישות") */
 function DimensionTable({ model, title }: { model: SceneModel; title: string }) {
   const rows = [...model.dims, ...model.tags];
+  // העטיפה היא שמוסתרת: טבלה מתעלמת מרוחב של 1px, ולכן הרחיבה את הדף בגלילה לרוחב
   return (
-    <table className="visually-hidden">
+    <div className="visually-hidden">
+    <table>
       <caption>מידות במודל: {title}</caption>
       <thead>
         <tr><th scope="col">מידה</th><th scope="col">ערך</th><th scope="col">סעיף</th></tr>
@@ -50,6 +52,7 @@ function DimensionTable({ model, title }: { model: SceneModel; title: string }) 
         ))}
       </tbody>
     </table>
+    </div>
   );
 }
 
